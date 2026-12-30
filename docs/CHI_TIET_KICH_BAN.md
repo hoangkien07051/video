@@ -110,3 +110,13 @@ VẼ ĐỒ: củ gừng | khuôn: quả dài | màu: #d8a860 #c8904a
 
 Máy hiểu: tóc (xù, chải, búi, dài, hói, trọc) và màu, râu, ria, kính, loại áo và màu, quần, váy, tạp dề, mũ, béo, gầy, cao, thấp, da ngăm, nam, nữ. Hơn 100 nghề có sẵn trong `NGHE` ở `anime/ghep_vai.js`, mỗi nghề là một câu tả.
 Nghề chưa có thì trang nhờ AI tả hộ, thêm vào cuối kịch bản: `VẼ NGƯỜI: người nuôi ong = chú hàng xóm, áo khoác #f4f0e0, quần trắng, mũ rơm vàng, có ria`.
+
+## Hình tự thêm ở mọi phần mềm
+
+Bốn phần mềm dùng chung một kho hình của Anime. Sửa đồ vật hay bối cảnh trong `anime/` xong thì chạy `python anime/gop_hinh.py`, tệp `anime/hinh_chung.js` sẽ được làm lại.
+
+- **Kể chuyện:** nơi và đồ vật lạ trong dòng `CẢNH:`, `CẬN:` được tự vẽ. Bản vẽ ghi thành dòng `VẼ CẢNH:`, `VẼ ĐỒ:` ở cuối kịch bản.
+- **Vẽ tay:** ô chưa có hình hợp thì AI tìm trong kho trước. Không có thì ghép hình mới từ một đến ba đồ vật và cất vào kho với tên bắt đầu bằng `ve_`. Không ưng thì bấm Đổi hình ở ô đó.
+- **Kịch tính:** ngoài nơi và đồ vật, dòng `VAI:` nhận cả tên nghề (`bác lao công`, `shipper`) hoặc lời tả ngắn (`cô gái, tóc dài nâu, váy trắng`). Phim nhiều vai cũng dùng được dòng `HÌNH: đồ vật (CHỮ)`. Mũ, áo, bảng tả người nằm ở `tong_tai/ghep.js`.
+
+AI chỉ chọn tên và màu, còn hình do mã dựng. Khi AI hết lượt miễn phí trong ngày, máy dùng mẫu chung, bấm Vẽ lại vào hôm sau.

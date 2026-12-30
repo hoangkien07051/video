@@ -26,6 +26,7 @@ GX, GY = 220, 200                         # khe giữa các ô (chỗ vẽ mũi 
 COLS = 3
 SCX, SCY = 540, 830                       # tâm vùng nội dung trên màn hình
 SUB_Y = 1440
+VIEW0, VIEW1 = 300, 1372                   # phần bảng không bị dải tên phim và phụ đề che
 PER_CHAPTER = 8                           # tối đa số ô nội dung trên một bảng
 DEFAULT_PHONE = 'Hotline/Zalo: 0912 434 666'
 GAP = 0.32                                # nghỉ giữa các ô
@@ -547,9 +548,9 @@ def build_cell(b, k, ox, oy, used_color):
         extra.append(mk(lay, big.x + 5, big.y + big.layer.shape[0] - 30, weight=0.3))
     items += extra
     if extra and extra[0].layer.shape[0] > 200 and extra[0].x == ix + 60:  # gạch chéo: phóng vào hình
-        fbox, ftrig = its[:1] + extra, extra
+        fbox, ftrig = items, extra
     else:
-        fbox, ftrig = [big] + extra, [big] + extra
+        fbox, ftrig = items, [big] + extra                       # phóng nhẹ nhưng luôn giữ trọn hình lẫn chữ
     return items, fbox, ftrig
 
 
@@ -854,11 +855,12 @@ class Chapter:
             if ft and not self.blocks[k]['cta']:
                 x0 = min(i.x for i in fb); y0 = min(i.y for i in fb)
                 x1 = max(i.x + i.layer.shape[1] for i in fb); y1 = max(i.y + i.layer.shape[0] for i in fb)
-                fs = max(1.3, min(1.75, 0.8 * min(W / max(1, x1 - x0), 1000 / max(1, y1 - y0))))
+                # khung nhìn thấy được: ngang W, dọc từ mép dưới dải tên (VIEW0) đến mép trên phụ đề (VIEW1)
+                fs = min(1.75, 0.94 * W / max(1, x1 - x0), (VIEW1 - VIEW0) / max(1, y1 - y0))
                 f0 = max(0.0, min(i.t0 for i in ft)) - 0.15
                 f1 = min(max(i.t1 for i in ft) + 0.9, self.ends[k] - 0.45)
                 if f1 - f0 > 0.6:
-                    self.fev[k] = (f0, f1, (x0 + x1) / 2, (y0 + y1) / 2, fs)
+                    self.fev[k] = (f0, f1, (x0 + x1) / 2, (y0 + y1) / 2 - ((VIEW0 + VIEW1) / 2 - SCY) / fs, fs)
         self.s_full = min(1000 / self.BW, 1080 / self.BH)
         for it in self.all:
             if it.t0 < 0:

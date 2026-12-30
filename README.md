@@ -170,6 +170,11 @@ anime/                phim anime
   khuon.js              nội thất dựng sẵn canh_khuon.js         cảnh ghép từ vài dòng chữ
   cam_tay2.js           thêm đồ, khuôn đồ lạ
   ghep_vai.js           ghép người từ lời tả, mũ, nghề
+  hinh_chung.js         kho hình gộp cho các phần mềm khác (máy tự sinh, đừng sửa tay)
+  gop_hinh.py           chạy lại tệp này sau khi sửa đồ vật, bối cảnh
+  may_ve.js             bảng "Máy đã vẽ thêm" của Kể chuyện, Kịch tính
+  net_but.js            đổi hình 3D thành nét bút cho Vẽ tay
+  o_thieu.js            Vẽ tay: tìm hình cho ô còn thiếu
   dien_vien.js          cử chỉ, nét mặt   may.js                đọc kịch bản, chọn góc máy
   nguoi3d.js            vẽ người          lam_phim.py           lồng tiếng, xuất video
 tong_tai/             phim kịch tính

@@ -66,7 +66,7 @@ h2{font-size:22px;line-height:1.25}p{font-size:15px}.chidt{display:flex}#kb{heig
 <div class="hang mo3"><a class="nut nho" href="https://gemini.google.com/app" target=_blank rel=noopener>Mở Gemini</a><a class="nut nho" href="https://chatgpt.com/" target=_blank rel=noopener>ChatGPT</a><a class="nut nho" href="https://claude.ai/new" target=_blank rel=noopener>Claude</a></div></section>
 <section data-b=2 id=sec2><h2>Dán kịch bản</h2><p>AI viết làm nhiều phần thì bấm Dán thêm cho từng phần.</p>
 <div class=hang style="margin-bottom:8px"><button id=dan class=chinh>Dán thêm</button><button id=xoa>Xóa hết</button><button id=mau>Kịch bản mẫu</button></div>
-<textarea id=kb spellcheck=false aria-label="Kịch bản" placeholder="TÊN: ...&#10;VAI: ...&#10;CẢNH: ..."></textarea><div id=dem></div><div id=thieu hidden></div><ul id=bao></ul><button id=suabao class="rong" hidden style="margin-top:10px">Chép các lỗi này cho AI sửa</button><button class="toi rong to chidt" id=sang3 style="margin-top:14px">Xem thử hình</button></section>
+<textarea id=kb spellcheck=false aria-label="Kịch bản" placeholder="TÊN: ...&#10;VAI: ...&#10;CẢNH: ..."></textarea><div id=dem></div><div id=thieu hidden></div><div id=mayVe hidden></div><ul id=bao></ul><button id=suabao class="rong" hidden style="margin-top:10px">Chép các lỗi này cho AI sửa</button><button class="toi rong to chidt" id=sang3 style="margin-top:14px">Xem thử hình</button></section>
 <section data-b=2 id=seckho><details id=kho><summary>Kho nhân vật và bối cảnh</summary><p>Bấm để chèn tên vào chỗ con trỏ trong kịch bản.</p><div id=khoc></div></details></section>
 </div><div class=cot>
 <section data-b=3><h2>Xem thử rồi dựng phim</h2><p>Chạm vào hình để chạy. Bản xem thử chưa có tiếng.</p>
@@ -78,7 +78,7 @@ h2{font-size:22px;line-height:1.25}p{font-size:15px}.chidt{display:flex}#kb{heig
 <button class="chinh rong to" id=go disabled>Dựng phim</button><button class=rong id=sangam style="margin-top:10px">Dựng bằng kiểu Anime</button></section>
 <section data-b=4><h2>Phim của bạn</h2><p class=maytinh>Phim dựng trên máy chủ, tắt trang vẫn chạy tiếp.</p><div id=viec hidden><b id=viect></b><span id=viecs></span><i></i></div><div id=ds><p>Đang tải…</p></div></section>
 </div></main><div id=nhac_ role=status></div>
-<script src=/kt/nhan_vat.js></script><script src=/kt/kho.js></script><script src=/kt/do_vat.js></script><script src=/kt/may.js></script>
+<script src=/am/hinh_chung.js></script><script src=/am/may_ve.js></script><script src=/kt/nhan_vat.js></script><script src=/kt/kho.js></script><script src=/kt/do_vat.js></script><script src=/kt/ghep.js></script><script src="/kt/may.js?v=2"></script>
 <script>
 (()=>{
 const DH=window.DH?'dh_':''   // trang Chuyện du học, một người kể (/ke-chuyen/mot-nguoi) dùng chung máy này
@@ -109,8 +109,9 @@ if(DH){for(const k in DONG)delete DONG[k];Object.assign(DONG,{
  $('dai').replaceChildren(...[[1,'Khoảng 1 phút'],[1.5,'Khoảng 1 phút rưỡi'],[2,'Khoảng 2 phút'],[3,'Khoảng 3 phút'],[5,'Khoảng 5 phút']].map(([v,t])=>new Option(t,v)));$('dai').value=1.5;$('khung').value='doc';$('nhac').value='nhe_nhang'
  $('l2').innerHTML='Chép câu lệnh viết phim<small>Dán vào ChatGPT, nó viết luôn một kịch bản hoàn chỉnh.</small>';$('l5').innerHTML='Chép lệnh sửa cho hay hơn<small>Dán ngay sau khi nó viết xong, nếu bạn thấy còn nhạt.</small>';$('l3').innerHTML='Chép lệnh gợi ý 10 chuyện<small>Chưa biết kể gì thì dùng nút này, rồi nhắn số chuyện bạn thích.</small>';$('hoc').querySelector('summary').textContent='Học cách kể từ video đang hot'}
 Object.keys(DONG).forEach(k=>$('dong').add(new Option(k,k)))
-const vaiDs=()=>KHO.map(([n,L])=>n+': '+L.map(x=>x[1]).join(', ')).join('\n')
-const canhDs=()=>{const a=[],b=[];for(const[k,v]of Object.entries(NOI))(k.startsWith('cu/')?b:a).push(v[0]);return a.concat(b).join(', ')}
+const vaiDs=()=>KHO.map(([n,L])=>n+': '+L.map(x=>x[1]).join(', ')).join('\n')+(CO_HP?'\n'+themNguoi:'')
+const themNguoi='Cần kiểu người khác thì viết tên nghề (bác lao công, shipper, công an, đầu bếp, bà ngoại...) hoặc tả ngắn: cô gái, tóc dài nâu, áo khoác đỏ, váy trắng. Phần mềm tự ghép.',noiHP=()=>CO_HP?Object.values(HP.KHO).filter(k=>k.khuon&&!k.tu).map(k=>k.ten.toLowerCase()):[],themNoi=()=>CO_HP?'. Thêm: '+noiHP().join(', ')+'. Nơi khác cũng được, viết tên ngắn gọn 2 đến 4 chữ, phần mềm tự dựng':'',themDo=()=>CO_HP?', '+Object.values(HP.VAT).filter(v=>!v.tu).map(v=>v.ten.replace(/^(cái|chiếc|quả|cây) /,'')).join(', ')+'. Món khác cũng được, viết tên ngắn gọn, phần mềm tự vẽ':''
+const canhDs=()=>{const a=[],b=[];for(const[k,v]of Object.entries(NOI))(k.startsWith('cu/')?b:a).push(v[0]);return a.concat(b).join(', ')+themNoi()}
 const matDs=()=>MAT.map(x=>x[1][0]).join(', '),cuDs=()=>Object.keys(CU).join(', ')
 const ytuong=()=>{const d=$('dong').value,y=$('ytuong').value.trim();return 'DÒNG PHIM: '+d+(DONG[d]?'\n'+DONG[d]:'')+(y?'\nÝ TƯỞNG CỦA TÔI: '+y:'')}
 const LUAT=`NẾU Ở TRÊN tôi đã chọn một truyện trong danh sách bạn đưa ra, thì dùng đúng truyện đó, bỏ qua phần DÒNG PHIM.
@@ -225,10 +226,10 @@ ${rg().tap}
 - Mỗi tập giải quyết trọn một rắc rối và mở ra một rắc rối mới. Tập cuối trả lời hết.${rg().ac?`
 - Người gây khó lên cấp dần, chia đều cho ${soTap()} tập: đầu bộ là người ở gần, giữa bộ là người mạnh hơn và phải thắng nhân vật chính ít nhất một lần, cuối bộ mới lộ người đứng sau. Hạ được người này thì lộ ra người kế tiếp. Ai cũng có lý do riêng.`:''}
 
-CHỈ DÙNG CÁC KIỂU NHÂN VẬT SAU (mỗi vai trong phim gắn với một kiểu, hai vai không chung một kiểu):
+KIỂU NHÂN VẬT CÓ SẴN (mỗi vai trong phim gắn với một kiểu, hai vai không chung một kiểu):
 ${vaiDs()}
 
-CHỈ DÙNG CÁC BỐI CẢNH SAU:
+BỐI CẢNH CÓ SẴN:
 ${canhDs()}
 
 HÃY TRẢ VỀ
@@ -264,11 +265,11 @@ CHỮ: CHỮ NGẮN            ← hiện chữ to lên màn hình, dưới 5 t�
 XOÁY: 3 NĂM TRƯỚC        ← xuyên không, trọng sinh, nhảy thời gian
 KẾT: câu hỏi gay cấn | Xem tiếp tập sau
 
-KIỂU NHÂN VẬT (viết đúng từng chữ, hai vai không chung một kiểu):
+KIỂU NHÂN VẬT (kiểu có sẵn thì viết đúng từng chữ, hai vai không chung một kiểu):
 ${vaiDs()}
 Đổi trang phục: viết lại dòng VAI trước cảnh mới, ví dụ VAI: Vy = cô dâu
 
-BỐI CẢNH (viết đúng từng chữ): ${canhDs()}
+BỐI CẢNH: ${canhDs()}
 NÉT MẶT (chọn một): ${matDs()}
 CỬ CHỈ (chọn một, có thể bỏ): ${cuDs()}
 
@@ -309,7 +310,7 @@ const lenhC=()=>`Từ kịch bản tập vừa viết ở trên, hãy làm 3 ĐO
 - Dòng cuối: KẾT: câu hỏi gay cấn | Xem trọn bộ ở kênh
 - Sau mỗi đoạn, thêm dòng BÀI ĐĂNG: gồm 2 câu gợi tò mò và 5 hashtag, nhắc xem phim trọn bộ.
 - Mỗi đoạn để trong một khối mã riêng.`
-const doDs=()=>TEN_DO.join(', ')
+const doDs=()=>TEN_DO.join(', ')+themDo()
 const lenhK=tom=>{const p=tom?1:+$('dai').value,t=$('tap').value,dai_=p>=5,chu=Math.round(p*285),cau=Math.round(chu/13),ph=dai_?Math.ceil(chu/700):1
 return `${tom?'Hãy tóm tắt tập phim vừa viết ở trên thành một KỊCH BẢN MỘT NGƯỜI KỂ':`Bạn là người kể chuyện phim bộ. Hãy viết ${dai_?'TẬP '+t:''} theo dạng KỊCH BẢN MỘT NGƯỜI KỂ`} dài khoảng ${p} phút, tức khoảng ${chu} chữ lời kể, khoảng ${cau} câu.${dai_?' Nếu ở trên đã có dàn ý thì bám sát dàn ý của tập này. Viết ĐỦ số chữ, không tóm lược.'+NHOBANG():''}
 
@@ -346,11 +347,11 @@ HÌNH ĐI KÈM (sau dấu |) là một trong các dạng:
 - HÌNH: đồ vật (CHỮ NGẮN)                            ← chữ trong ngoặc có thể bỏ
 - XOÁY: BA NĂM TRƯỚC                                  ← nhảy thời gian
 
-ĐỒ VẬT (viết đúng từng chữ): ${doDs()}
-KIỂU NHÂN VẬT (viết đúng từng chữ, hai vai không chung một kiểu):
+ĐỒ VẬT: ${doDs()}
+KIỂU NHÂN VẬT (kiểu có sẵn thì viết đúng từng chữ, hai vai không chung một kiểu):
 ${vaiDs()}
 Đổi trang phục thì viết lại dòng VAI trước cảnh mới.
-BỐI CẢNH (viết đúng từng chữ): ${canhDs()}
+BỐI CẢNH: ${canhDs()}
 NÉT MẶT: ${matDs()}
 CỬ CHỈ: ${cuDs()}. Riêng "nằm" chỉ dùng trong phòng bệnh.
 
@@ -414,9 +415,9 @@ HÌNH là một trong các dạng:
 - HÌNH: đồ vật (CHỮ NGẮN)
 - XOÁY: BA THÁNG TRƯỚC      quay về quá khứ
 
-KIỂU NHÂN VẬT: ${NHOM_DH()}.
+KIỂU NHÂN VẬT: ${NHOM_DH()}. ${CO_HP?themNguoi:''}
 Hai vai không chung một kiểu. "Ở phòng" là không đeo balo, dùng khi ở trong nhà hoặc đi làm. Đổi trang phục thì viết lại dòng VAI trước cảnh mới.
-NƠI: ${NOI_DH()}.
+NƠI: ${NOI_DH()}${themNoi()}.
 NÉT MẶT: ${matDs()}.
 CỬ CHỈ: ${cuDs()}. Riêng "nằm" chỉ dùng trong phòng bệnh.
 ĐỒ VẬT: ${doDs()}.
@@ -458,19 +459,21 @@ $('layloi').onclick=async()=>{const u=$('hotlink').value.trim(),b=$('layloi');if
 DUONG=n=>'/kt/nen/'+n+'.jpg'
 let kbo=null,t=0,chayid=0,ng=0,hen=0
 const luu=()=>{try{localStorage.setItem(DH+'ktweb',JSON.stringify({kb:$('kb').value,dong:$('dong').value,y:$('ytuong').value,dai:$('dai').value,tap:$('tap').value,kieu,khung:$('khung').value,nhac:$('nhac').value}))}catch{}}
+const anhNguoi=x=>{if(x.loai!=='nguoi')return null;const m=ghepKT(x.ten);if(!m)return null;const c=document.createElement('canvas');c.width=c.height=260;const g=c.getContext('2d');g.fillStyle='#f4ecd8';g.fillRect(0,0,260,260);nguoi(g,m,{x:130,y:248,s:.46/(AI[m].be||AI[m].to||1),e:AI[m].e,t:1});return c.toDataURL('image/png')};
 async function doclai(){luu();const s=$('kb').value;kbo=null;$('bao').replaceChildren();$('suabao').hidden=true;$('thieu').hidden=true
- if(!s.trim()){$('dem').textContent='Chưa có kịch bản';$('go').disabled=true;return}
+ if(!s.trim()){if(window.MV)MV.hien(null);$('dem').textContent='Chưa có kịch bản';$('go').disabled=true;return}
  let k;try{k=doc(s)}catch(e){$('dem').textContent='Không đọc được kịch bản: '+e.message;return}
  const chu=k.loi.reduce((a,l)=>a+l.loi.split(/\s+/).length,0)
  if(!k.loi.length){$('dem').textContent='Chưa thấy câu thoại nào đúng dạng';$('go').disabled=true}
  k.bao.slice(0,12).forEach(b=>{const li=document.createElement('li'),n=document.createElement('button');n.textContent=b;const d=b.match(/^Dòng (\d+)/);n.onclick=()=>{if(!d)return;const o=$('kb'),L=o.value.split('\n'),i=+d[1]-1,p=L.slice(0,i).join('\n').length+(i?1:0);o.focus();o.setSelectionRange(p,p+(L[i]||'').length);o.scrollTop=o.scrollHeight*i/L.length-60};li.append(n);$('bao').append(li)})
- $('suabao').hidden=!k.bao.length;$('suabao').onclick=()=>{const L=s.split('\n');chep(`Kịch bản bạn vừa viết có ${k.bao.length} chỗ phần mềm không dựng được:\n${k.bao.map(b=>{const d=b.match(/^Dòng (\d+)/);return '- '+b.replace(/^Dòng \d+:\s*/,'')+(d?`. Ở dòng: ${(L[d[1]-1]||'').trim()}`:'')}).join('\n')}\n\nSửa đúng những chỗ đó, giữ nguyên phần còn lại. Nếu thứ cần dùng không có trong danh sách thì đổi việc nhân vật làm cho dựng được, đừng viết từ gần giống.\n\nKIỂU NHÂN VẬT: ${KHO.flatMap(x=>x[1].map(y=>y[1])).join(', ')}.\nBỐI CẢNH: ${canhDs()}.\nNÉT MẶT: ${matDs()}.\nCỬ CHỈ: ${cuDs()}.\nĐỒ VẬT: ${doDs()}.\n\nKỊCH BẢN:\n${s.trim()}\n\nTrả về toàn bộ kịch bản đã sửa trong một khối mã, không giải thích.`,$('suabao'))}
+ $('suabao').hidden=!k.bao.length;$('suabao').onclick=()=>{const L=s.split('\n');chep(`Kịch bản bạn vừa viết có ${k.bao.length} chỗ phần mềm không dựng được:\n${k.bao.map(b=>{const d=b.match(/^Dòng (\d+)/);return '- '+b.replace(/^Dòng \d+:\s*/,'')+(d?`. Ở dòng: ${(L[d[1]-1]||'').trim()}`:'')}).join('\n')}\n\nSửa đúng những chỗ đó, giữ nguyên phần còn lại. Nét mặt và cử chỉ phải lấy đúng trong danh sách, đừng viết từ gần giống.\n\nKIỂU NHÂN VẬT: ${KHO.flatMap(x=>x[1].map(y=>y[1])).join(', ')}.\nBỐI CẢNH: ${canhDs()}.\nNÉT MẶT: ${matDs()}.\nCỬ CHỈ: ${cuDs()}.\nĐỒ VẬT: ${doDs()}.\n\nKỊCH BẢN:\n${s.trim()}\n\nTrả về toàn bộ kịch bản đã sửa trong một khối mã, không giải thích.`,$('suabao'))}
+ if(window.MayVe&&CO_HP){if(!window.MV)window.MV=MayVe({hop:$('mayVe'),lay:()=>$('kb').value,dat:v=>{$('kb').value=v;dungchay();doclai()},tt:()=>k.loi.map(l=>l.loi).join(' '),api,anh:anhNguoi});MV.hien({thieu:k.thieu,tuVe:k.tuVe})}
  if(!k.loi.length)return
  try{dung(k,k.loi.map(l=>Math.max(.7,l.loi.split(/\s+/).length/(k.kieu==='ke'?4.7:4.3))));ENV=Array.from({length:Math.ceil(TL.T*60)},(_,i)=>Math.abs(Math.sin(i*.21))*.8)}catch(e){$('dem').textContent='Máy bị kẹt ở kịch bản này. Hãy gửi kịch bản cho Claude để sửa.';$('go').disabled=true;return}const p=Math.floor(TL.T/60),g=Math.round(TL.T%60)
  $('dem').textContent=`${k.kieu==='ke'?'Một người kể · ':''}${chu} chữ · ${k.canh.length} cảnh · ${TL.cu.length} góc quay · khoảng ${p?p+' phút ':''}${g} giây`+(k.bao.length?` · ${k.bao.length} chỗ cần xem lại`:' · đúng dạng')
  if(!/^\s*KẾT\s*:/im.test(s)){const c=+$('dai').value,m=TL.T/60;$('thieu').textContent=`Chưa hết tập: mới được khoảng ${m.toFixed(1).replace('.',',')} phút${m<c*.9?` trong ${c} phút bạn chọn`:''}. Quay lại AI, nhắn "tiếp", chép phần mới rồi bấm Dán thêm. Làm đến khi có dòng KẾT.`;$('thieu').hidden=false}
  $('go').disabled=dangdung;try{await nap(k);kbo=k;t=Math.min(t,TL.T-.1);hinh();window.capCanh&&capCanh()}catch(e){noi('Không tải được hình nền, thử tải lại trang')}}
-function hinh(){if(!kbo)return;const w=ng?1920:1080,h=ng?1080:1920;if(C.width!==w||C.height!==h){C.width=w;C.height=h}ve(t,ng);$('thanh').value=t/TL.T*1000;$('g1').textContent=ph(t);$('g2').textContent=ph(TL.T)}
+function hinh(){if(!kbo)return;const w=ng?1920:1080,h=ng?1080:1920;if(C.width!==w||C.height!==h){C.width=w;C.height=h}ve(t||.6,ng);$('thanh').value=t/TL.T*1000;$('g1').textContent=ph(t);$('g2').textContent=ph(TL.T)}
 const ph=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0')
 function dungchay(){cancelAnimationFrame(chayid);chayid=0;$('play').hidden=false}
 $('khungxem').onclick=()=>{if(chayid)return dungchay();if(!kbo)return noi('Chưa có kịch bản để xem');if(t>TL.T-.3)t=0;$('play').hidden=true;let c=performance.now();const f=n=>{t+=Math.max(0,Math.min(.2,(n-c)/1000));c=n;if(t>=TL.T-.05){t=TL.T-.05;hinh();return dungchay()}hinh();chayid=requestAnimationFrame(f)};chayid=requestAnimationFrame(f)}
@@ -498,7 +501,7 @@ window.CANH={o:'kb',cho:'#chocanh',doi:()=>{dungchay();return doclai()},kieuXem:
  moi:c=>(c.match(/^\s*CẢNH\s*:.*$/im)||['CẢNH: biệt thự'])[0].trim()+(kieu2()?'\nKỂ: Viết câu kể mới ở đây.':'\nKỂ: Viết lời kể mới ở đây.'),
  luat:()=>(kieu2()?`- Mỗi dòng là một câu kể kèm hình: "KỂ: câu kể | Tên (nét mặt, cử chỉ); Tên (nét mặt, cử chỉ)", tối đa 18 chữ mỗi câu.
 - Thay phần hình sau dấu | bằng một trong: "HÌNH: đồ vật (CHỮ)", "NỔI BẬT: Tên (nét mặt)", "VÀO: Tên (nét mặt)", "Tên tát Tên", "XOÁY: CHỮ".
-- ĐỒ VẬT có sẵn: ${TEN_DO.join(', ')}.`:`- Dạng dòng: "CÓ: Tên (nét mặt, cử chỉ)" cho người có mặt từ đầu, "Tên (nét mặt, cử chỉ): lời thoại", "Tên (nét mặt)" khi chỉ quay mặt, "KỂ (Tên): lời kể", "VÀO: Tên", "RA: Tên", "CHỮ: chữ hiện trên hình", "* A tát B".
+- ĐỒ VẬT có sẵn: ${doDs()}.`:`- Dạng dòng: "CÓ: Tên (nét mặt, cử chỉ)" cho người có mặt từ đầu, "Tên (nét mặt, cử chỉ): lời thoại", "Tên (nét mặt)" khi chỉ quay mặt, "KỂ (Tên): lời kể", "VÀO: Tên", "RA: Tên", "CHỮ: chữ hiện trên hình", "* A tát B".
 - Mỗi câu thoại tối đa 20 chữ.`)+`
 - Chỉ dùng nhân vật đã khai ở dòng VAI. Cần thêm người thì thêm dòng "VAI: Tên = kiểu nhân vật" ngay trước dòng CẢNH, chọn kiểu trong: ${KHO.flatMap(x=>x[1].map(y=>y[1])).join(', ')}.
 - BỐI CẢNH có sẵn: ${canhDs()}.

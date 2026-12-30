@@ -3,9 +3,9 @@
 function taoCanh(id,D,o={}){const ng=!!D.ngoai,B=D.buoi||(ng?['sang','chieu','dem']:['nhaSang','nha']),kieu=D.kieu||'';
  return KHO[id]={...o,ten:D.ten,kenh:o.kenh||'duhoc',buoi:B,khuon:1,ngoaiTroi:ng?1:0,troi:1,lang:ng&&/cỏ/.test(kieu)?1:0,nui:ng?undefined:0,loc:'dem',dx:(maSo(id)*37)%1500,den:[.5,2.7,1.6],sang:ng?{dem:1.4}:{nha:2.5,nhaSang:1.6},cs:.4,thu:['nam',0,2.75,-.1],cam:ng?{y:1.45,z:-1.6,hor:985}:{y:1.4},hat:ng?{sang:['canh'],chieu:['canh'],dem:['dom']}:['bui'],
   anh(g){this.ve_=g;},dung(L,b){const g=this.ve_,dem=b==='dem'||b==='nha';let i=0;const A=f=>{const x=(i%8)*256,y=((i/8|0)%8)*256;i++;if(g){g.save();g.translate(x,y);g.beginPath();g.rect(0,0,256,256);g.clip();g.textAlign='center';g.textBaseline='middle';f(g);g.restore();}return[(x+2)/2048,(y+2)/2048,(x+254)/2048,(y+254)/2048];};
-   const san=mauSan(D.san||(ng?'#a8b878':'#c9a27a'));if(ng){const co=/cỏ/.test(kieu),X={ngoai:1,L:D.L};datNen(L,co?'#7fae5a':san,9,-1.6,14,/gạch/.test(kieu)?.3:/trơn/.test(kieu)?0:13);const P=xepPhong(X);if(co&&!P.mon.some(r=>r.M.nen))thamCo(L,-8,8,3.6,12,3000,{hoa:.03,tranh:(x,z)=>P.mon.some(r=>Math.abs(x-r.x)<r.M.w/2+.1&&z>5.6+r.z-1&&z<5.8+r.z)});}
-   else{const t=mauTuong(D.tuong||'#eadfc8');phongHop(L,{x:2.7,z:5,h:3,t,s:san,sm:/gạch/.test(kieu)?.3:/trơn/.test(kieu)?0:2,tr_:mix(t,'#ffffff',.5)});L.hop(-2.7,.95,4.985,2.7,1.0,5,mix(t,'#8a5a3a',.25));}
-   vePhong(L,{ngoai:ng,dem,L:D.L},A);}};}
+   const san=mauSan(D.san||(ng?'#a8b878':'#c9a27a'));if(ng){const co=/cỏ/.test(kieu),X={ngoai:1,L:D.L,rong:this.rong};datNen(L,co?'#7fae5a':san,9,-1.6,14,/gạch/.test(kieu)?.3:/trơn/.test(kieu)?0:13);const P=xepPhong(X);if(co&&!P.mon.some(r=>r.M.nen))thamCo(L,-8,8,3.6,12,3000,{hoa:.03,tranh:(x,z)=>P.mon.some(r=>Math.abs(x-r.x)<r.M.w/2+.1&&z>5.6+r.z-1&&z<5.8+r.z)});}
+   else{const t=mauTuong(D.tuong||'#eadfc8');phongHop(L,{x:this.rong||2.7,z:5,h:3,t,s:san,sm:/gạch/.test(kieu)?.3:/trơn/.test(kieu)?0:2,tr_:mix(t,'#ffffff',.5)});L.hop(-(this.rong||2.7),.95,4.985,this.rong||2.7,1.0,5,mix(t,'#8a5a3a',.25));}
+   vePhong(L,{ngoai:ng,dem,L:D.L,rong:this.rong},A);}};}
 const maSo=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))%9973;return h;};
 const CANH_KHUON=`
 tiem_cat_toc | Tiệm cắt tóc | tiệm làm tóc, tiệm tóc, salon tóc, salon, hiệu cắt tóc, quán cắt tóc, tiệm gội đầu | trong nhà | tường #cfeae4 | sàn #dfe3e6 gạch

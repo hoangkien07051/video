@@ -3582,5 +3582,24 @@
    "học tốt",
    "tương lai tốt"
   ]
+ },
+ "ve_cai_keo_may_say_toc_cai_luoc": {
+  "ten": "cái kéo và máy sấy tóc và cái lược",
+  "tu_khoa": [
+   "cắt tóc",
+   "kéo",
+   "máy sấy tóc",
+   "lược"
+  ],
+  "may_ve": 1
+ },
+ "ve_canh_tiem_cat_toc": {
+  "ten": "Tiệm cắt tóc",
+  "tu_khoa": [
+   "tiệm cắt tóc",
+   "thợ cắt tóc",
+   "gội đầu"
+  ],
+  "may_ve": 1
  }
 }

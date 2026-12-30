@@ -37,7 +37,8 @@ function gh(env, path, opt = {}) {
   return fetch(`https://api.github.com/repos/${env.REPO}${path}`, {
     ...opt,
     headers: {
-      authorization: `Bearer ${env.GH_TOKEN}`, 'user-agent': 'hdvetay', 'x-github-api-version': '2022-11-28',
+      ...(env.GH_TOKEN ? { authorization: `Bearer ${env.GH_TOKEN}` } : {}),
+      'user-agent': 'hdvetay', 'x-github-api-version': '2022-11-28',
       accept: 'application/vnd.github+json', ...(opt.headers || {}),
     },
   });
@@ -333,7 +334,8 @@ export default {
       const { pw } = await req.json().catch(() => ({}));
       if (!env.APP_PASSWORD || pw !== env.APP_PASSWORD) return err('Sai mật khẩu', 401);
       const v = await sha256(env.APP_PASSWORD + '|hdvetay');
-      return json({ ok: true }, 200, { 'set-cookie': `hdvt=${v}; Path=/; Max-Age=31536000; HttpOnly; Secure; SameSite=Lax` });
+      const secure = new URL(req.url).protocol === 'https:' ? '; Secure' : '';
+      return json({ ok: true }, 200, { 'set-cookie': `hdvt=${v}; Path=/; Max-Age=31536000; HttpOnly${secure}; SameSite=Lax` });
     }
     if (!await authed(req, env)) {
       if (p.startsWith('/api/') || p.startsWith('/img/')) return err('Cần đăng nhập', 401);
